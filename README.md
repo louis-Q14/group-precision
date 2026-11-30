@@ -74,7 +74,29 @@ L'Admin est ensuite accessible sur `/Admin`.
 
 ---
 
-## 3. Déploiement sur votre serveur
+## 3. Déploiement avec Easypanel (recommandé)
+
+Le dépôt contient un [Dockerfile](Dockerfile) : Easypanel construit le site puis le sert avec
+Nginx ([deploy/nginx.container.conf](deploy/nginx.container.conf)). Le HTTPS est géré par Easypanel.
+
+1. *Create project* (ex. `precision`) > *+ Service* > **App**.
+2. **Source** > *GitHub* : dépôt `louis-Q14/group-precision`, branche `main`, chemin de build `/`.
+3. **Build** > **Dockerfile** (fichier : `Dockerfile`).
+4. **Environment** : coller
+   ```
+   VITE_SUPABASE_URL=https://xxxx.supabase.co
+   VITE_SUPABASE_ANON_KEY=eyJ...
+   ```
+   (sans ces valeurs le site s'affiche quand même, mais formulaires et Admin sont inactifs).
+5. **Domains** > *Add domain* : `group-precision.com`, port **80**, HTTPS activé.
+   Ajouter aussi `www.group-precision.com` (ou une redirection vers le domaine principal).
+6. Chez le registraire du domaine : enregistrements **A** `@` et `www` → adresse IP du serveur Easypanel.
+7. **Deploy**. Activer *Auto Deploy* pour redéployer à chaque push sur `main`.
+
+Après un changement de variable `VITE_*`, relancer **Deploy** (elles sont intégrées au build).
+Penser à ajouter `https://group-precision.com` dans `ALLOWED_ORIGINS` côté Supabase (étape 2.5).
+
+## 4. Déploiement sur un serveur Nginx classique
 
 ```bash
 npm ci
@@ -91,7 +113,7 @@ il faut reconstruire et redéployer.
 
 ---
 
-## 4. Organisation du code
+## 5. Organisation du code
 
 | Dossier / fichier | Rôle |
 |---|---|

@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.claude
+.vscode
+.idea
+.env
+.env.*
+!.env.example
+*.log
+supabase/.temp
+supabase/.branches

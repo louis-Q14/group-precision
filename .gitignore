@@ -28,6 +28,9 @@ dist-ssr
 *.sln
 *.sw?
 
+# Captures du navigateur de test (peuvent contenir des secrets)
+.playwright-mcp/
+
 # Supabase CLI
 supabase/.temp
 supabase/.branches
