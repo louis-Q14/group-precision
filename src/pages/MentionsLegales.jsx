@@ -16,13 +16,14 @@ const UPDATED = '23 novembre 2026';
 const UPDATED_EN = '23 November 2026';
 // Fiche publique du registre RCCM, pour vérifier l'immatriculation
 const RCCM_URL = 'https://rccm.cd/?q=fQSysvGXsRE';
+const IDNAT_URL = 'https://rccm.cd/?q=C8O6zfWsiDH';
 
 const IDENTIFICATION = [
   ['Dénomination sociale', 'PRECISION GROUP'],
   ['Statut juridique', 'Société à Responsabilité Limitée Unipersonnelle (S.A.R.L.U)'],
   ['Siège social', '100, Avenues Colonel Ebeya et TSF, C/ Gombe, V/ Kinshasa, P/ Kinshasa – R.D. Congo'],
   ['RCCM', 'CD/KNG/RCCM/26-B-03806', RCCM_URL, 'Vérifier ce numéro sur le registre RCCM'],
-  ['ID NAT', '01-H5300-N14651Z'],
+  ['ID NAT', '01-H5300-N14651Z', IDNAT_URL, 'Vérifier cette identification nationale'],
   ['NIF', 'A2657548G'],
   ['ONEM', '020355B26'],
   ['Site internet', SITE],
@@ -33,7 +34,7 @@ const IDENTIFICATION_EN = [
   ['Legal form', 'Single-member limited liability company (S.A.R.L.U)'],
   ['Registered office', '100 Colonel Ebeya Avenue & TSF, Gombe, Kinshasa – DR Congo'],
   ['Trade register (RCCM)', 'CD/KNG/RCCM/26-B-03806', RCCM_URL, 'Verify this number on the RCCM register'],
-  ['National ID (ID NAT)', '01-H5300-N14651Z'],
+  ['National ID (ID NAT)', '01-H5300-N14651Z', IDNAT_URL, 'Verify this national identification number'],
   ['Tax number (NIF)', 'A2657548G'],
   ['ONEM', '020355B26'],
   ['Website', SITE],
