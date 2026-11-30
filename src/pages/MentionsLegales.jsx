@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Phone, Mail, Globe, MapPin } from 'lucide-react';
+import { Phone, Mail, Globe, MapPin, ExternalLink } from 'lucide-react';
 import PageHero from '@/components/brand/PageHero';
 import { useLanguage } from '@/components/LanguageContext';
 
@@ -14,12 +14,14 @@ const EMAIL = 'contact@group-precision.com';
 const PHONE = '+243 801 000 000';
 const UPDATED = '23 novembre 2026';
 const UPDATED_EN = '23 November 2026';
+// Fiche publique du registre RCCM, pour vérifier l'immatriculation
+const RCCM_URL = 'https://rccm.cd/?q=fQSysvGXsRE';
 
 const IDENTIFICATION = [
   ['Dénomination sociale', 'PRECISION GROUP'],
   ['Statut juridique', 'Société à Responsabilité Limitée Unipersonnelle (S.A.R.L.U)'],
   ['Siège social', '100, Avenues Colonel Ebeya et TSF, C/ Gombe, V/ Kinshasa, P/ Kinshasa – R.D. Congo'],
-  ['RCCM', 'CD/KNG/RCCM/26-B-03806'],
+  ['RCCM', 'CD/KNG/RCCM/26-B-03806', RCCM_URL, 'Vérifier ce numéro sur le registre RCCM'],
   ['ID NAT', '01-H5300-N14651Z'],
   ['NIF', 'A2657548G'],
   ['ONEM', '020355B26'],
@@ -30,7 +32,7 @@ const IDENTIFICATION_EN = [
   ['Company name', 'PRECISION GROUP'],
   ['Legal form', 'Single-member limited liability company (S.A.R.L.U)'],
   ['Registered office', '100 Colonel Ebeya Avenue & TSF, Gombe, Kinshasa – DR Congo'],
-  ['Trade register (RCCM)', 'CD/KNG/RCCM/26-B-03806'],
+  ['Trade register (RCCM)', 'CD/KNG/RCCM/26-B-03806', RCCM_URL, 'Verify this number on the RCCM register'],
   ['National ID (ID NAT)', '01-H5300-N14651Z'],
   ['Tax number (NIF)', 'A2657548G'],
   ['ONEM', '020355B26'],
@@ -103,10 +105,24 @@ function Todo({ label = 'À compléter' }) {
 function IdentificationTable({ rows }) {
   return (
     <dl className="rounded-2xl border border-white/10 overflow-hidden divide-y divide-white/10">
-      {rows.map(([label, value]) => (
+      {rows.map(([label, value, href, linkTitle]) => (
         <div key={label} className="grid sm:grid-cols-[13rem_1fr] gap-1 sm:gap-6 px-5 py-4 bg-white/[0.02] even:bg-white/[0.04]">
           <dt className="text-sm text-white/50">{label}</dt>
-          <dd className="text-white tabular">{value}</dd>
+          <dd className="text-white tabular">
+            {href ? (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={linkTitle}
+                className="inline-flex items-center gap-1.5 underline underline-offset-4 decoration-white/30 hover:decoration-white"
+              >
+                {value}
+                <ExternalLink className="h-3.5 w-3.5 text-white/60" aria-hidden="true" />
+                <span className="sr-only">({linkTitle})</span>
+              </a>
+            ) : value}
+          </dd>
         </div>
       ))}
     </dl>
