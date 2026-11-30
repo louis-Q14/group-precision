@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import { useLanguage } from '@/components/LanguageContext';
 import usePublicEntity from '@/hooks/usePublicEntity';
+import { loc } from '@/lib/localize';
 import { getFallbackTeam } from '@/components/brand/team';
 import { Reveal } from '@/components/brand/Reveal';
 
@@ -14,7 +15,7 @@ export default function TeamSection() {
     fallback: getFallbackTeam(language),
   });
   const team = (fromDatabase
-    ? items.map((m) => ({ id: m.id, name: m.name, position: m.position, image: m.photo_url }))
+    ? items.map((m) => ({ id: m.id, name: m.name, position: loc(m, 'position', language), image: m.photo_url }))
     : items
   ).slice(0, 5);
 

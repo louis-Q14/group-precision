@@ -14,6 +14,8 @@ import { db } from '@/api/db';
 import { invokeFunction, FunctionError } from '@/api/functions';
 import { SupabaseNotConfiguredError } from '@/lib/supabase';
 import usePublicEntity from '@/hooks/usePublicEntity';
+import { loc } from '@/lib/localize';
+import { FALLBACK_FAQS_FR, FALLBACK_FAQS_EN } from '@/content/faqs';
 import { useLanguage } from '@/components/LanguageContext';
 
 const getContactInfo = (en) => [
@@ -40,53 +42,6 @@ const getContactInfo = (en) => [
     title: en ? 'Opening hours' : 'Horaires',
     value: en ? 'Mon – Fri: 9 am – 6 pm' : 'Lun – Ven : 9 h – 18 h',
     link: null,
-  },
-];
-
-// Questions affichées tant qu'aucune FAQ n'est saisie dans l'Admin (onglet FAQ)
-const FALLBACK_FAQS_FR = [
-  {
-    question: 'Quel est le délai moyen pour un projet ?',
-    answer: 'Le délai dépend de la complexité du projet. Un site vitrine prend généralement 4-6 semaines, tandis qu\'une application web complexe peut nécessiter 3-6 mois. Nous établissons un planning détaillé lors de la phase de cadrage.',
-  },
-  {
-    question: 'Comment se déroule la collaboration ?',
-    answer: 'Nous travaillons en mode agile avec des sprints de 2 semaines. Vous avez un chef de projet dédié, des points hebdomadaires et un accès à notre plateforme de suivi en temps réel.',
-  },
-  {
-    question: 'Quel budget prévoir ?',
-    answer: 'Nos projets démarrent à partir de 5 000€ pour un site vitrine et peuvent aller jusqu\'à plusieurs centaines de milliers d\'euros pour des projets complexes. Nous proposons toujours un devis détaillé gratuit.',
-  },
-  {
-    question: 'Proposez-vous de la maintenance ?',
-    answer: 'Oui, nous proposons des contrats de maintenance et support adaptés à vos besoins : mises à jour de sécurité, évolutions fonctionnelles, support technique avec SLA garantis.',
-  },
-  {
-    question: 'Travaillez-vous avec des startups ?',
-    answer: 'Absolument ! Nous accompagnons de nombreuses startups, du MVP au scale. Nous proposons des modalités adaptées et pouvons également intervenir en échange d\'equity.',
-  },
-];
-
-const FALLBACK_FAQS_EN = [
-  {
-    question: 'How long does a project usually take?',
-    answer: 'It depends on the complexity of the project. A showcase website usually takes 4–6 weeks, while a complex web application can take 3–6 months. We draw up a detailed schedule during the scoping phase.',
-  },
-  {
-    question: 'How does the collaboration work?',
-    answer: 'We work in an agile way with two-week sprints. You have a dedicated project manager, weekly check-ins and access to our real-time tracking platform.',
-  },
-  {
-    question: 'What budget should I plan for?',
-    answer: 'Our projects start at €5,000 for a showcase website and can reach several hundred thousand euros for complex projects. We always provide a free, detailed quote.',
-  },
-  {
-    question: 'Do you offer maintenance?',
-    answer: 'Yes, we offer maintenance and support contracts tailored to your needs: security updates, new features and technical support with guaranteed SLAs.',
-  },
-  {
-    question: 'Do you work with startups?',
-    answer: 'Absolutely. We support many startups, from MVP to scale-up. We offer adapted terms and can also work in exchange for equity.',
   },
 ];
 
@@ -212,7 +167,14 @@ export default function Contact() {
         leadSavedRef.current = true;
       }
 
-      await invokeFunction('send-contact-email', cleanData);
+      // Le message est enregistré (il apparaît dans le back-office) : l'email de notification
+      // est un plus. Son échec (fonction non installée, service d'envoi en panne) ne doit pas
+      // faire croire au visiteur que sa demande est perdue.
+      try {
+        await invokeFunction('send-contact-email', cleanData);
+      } catch (notifyError) {
+        console.error('Notification email non envoyée (message bien enregistré) :', notifyError);
+      }
 
       toast.success(tx.sentToast);
       leadSavedRef.current = false;
@@ -428,10 +390,10 @@ export default function Contact() {
               >
                 <AccordionItem value={`item-${index}`} className="bg-white/[0.04] border border-white/10 rounded-xl border-0 px-6">
                   <AccordionTrigger className="hover:no-underline py-6 text-left">
-                    <span className="font-semibold text-white">{faq.question}</span>
+                    <span className="font-semibold text-white">{loc(faq, 'question', language)}</span>
                   </AccordionTrigger>
                   <AccordionContent className="pb-6 text-white/60 whitespace-pre-line">
-                    {faq.answer}
+                    {loc(faq, 'answer', language)}
                   </AccordionContent>
                 </AccordionItem>
               </motion.div>

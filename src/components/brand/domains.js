@@ -99,5 +99,31 @@ export const DOMAINS = [
   },
 ];
 
+/**
+ * Applique les textes saisis dans le back-office (table « metiers ») aux métiers par défaut.
+ * Couleurs, icônes et ordre restent fixes ; un champ anglais vide reprend le français.
+ */
+export function mergeDomains(rows) {
+  if (!Array.isArray(rows) || rows.length === 0) return DOMAINS;
+  const filled = (value) => (Array.isArray(value) ? value.length > 0 : typeof value === 'string' && value.trim() !== '');
+  return DOMAINS.map((domain) => {
+    const row = rows.find((r) => r.id === domain.id);
+    if (!row) return domain;
+    const FR = {
+      name: filled(row.name) ? row.name : domain.FR.name,
+      pitch: filled(row.pitch) ? row.pitch : domain.FR.pitch,
+      text: filled(row.text) ? row.text : domain.FR.text,
+      services: filled(row.services) ? row.services : domain.FR.services,
+    };
+    const EN = {
+      name: filled(row.name_en) ? row.name_en : FR.name,
+      pitch: filled(row.pitch_en) ? row.pitch_en : FR.pitch,
+      text: filled(row.text_en) ? row.text_en : FR.text,
+      services: filled(row.services_en) ? row.services_en : FR.services,
+    };
+    return { ...domain, FR, EN };
+  });
+}
+
 export const getDomain = (id) => DOMAINS.find((d) => d.id === id);
 export const domainCopy = (domain, language) => domain[language] ?? domain.FR;

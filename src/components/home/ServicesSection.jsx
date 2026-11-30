@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 import { useLanguage } from '@/components/LanguageContext';
-import { DOMAINS, domainCopy } from '@/components/brand/domains';
+import { domainCopy } from '@/components/brand/domains';
+import useDomains from '@/hooks/useDomains';
 import { Reveal, SpotlightCard } from '@/components/brand/Reveal';
 
 // Grille asymétrique : les deux premiers métiers prennent plus de place
@@ -10,6 +11,7 @@ const SPANS = ['lg:col-span-4', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2
 
 export default function ServicesSection() {
   const { language } = useLanguage();
+  const DOMAINS = useDomains();
 
   return (
     <section className="relative bg-black text-white py-24 lg:py-32">

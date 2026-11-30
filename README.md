@@ -113,7 +113,42 @@ il faut reconstruire et redéployer.
 
 ---
 
-## 5. Organisation du code
+## 5. Back-office (/back-office)
+
+Espace d'administration du site : **https://group-precision.com/back-office** (l'ancienne adresse `/Admin` y redirige).
+
+| Module | Contenu | Où ça s'affiche |
+|---|---|---|
+| Tableau de bord | Nouveaux messages, témoignages à approuver, articles, réalisations | — |
+| Messages | Demandes du formulaire de contact et de la newsletter : statut, priorité, notes, export CSV | — |
+| Actualités | Articles (Markdown), brouillon ou publié, à la une | Page Actualités, accueil |
+| Témoignages | Approbation des témoignages proposés par les visiteurs | Page Témoignages, accueil |
+| Équipe | Direction, ordre d'affichage | Accueil, À propos |
+| FAQ | Questions / réponses, ordre d'affichage | Page Contact |
+| Réalisations | Projets, images, chiffres clés ; « à l'accueil » pour les deux mis en avant | Page Réalisations, accueil |
+| Métiers | Textes des cinq métiers (couleurs et pictogrammes fixes) | Accueil, pied de page |
+| Prestations | Cartes de la page Nos métiers, par catégorie | Page Nos métiers |
+| Administrateurs | Inviter, envoyer un lien de mot de passe, retirer un accès | — |
+
+- Tout contenu a une version française et une version anglaise (onglet « English ») ;
+  un champ anglais vide affiche le texte français sur le site anglais.
+- Les images envoyées vont dans le stockage Supabase (bucket `media`, 10 Mo max, PNG/JPEG/WebP/GIF).
+- Aucun email n'est envoyé : les liens d'invitation ou de mot de passe s'affichent dans le back-office
+  et se transmettent à la personne concernée. Ils sont à usage unique et expirent sous 24 h.
+- Les droits sont vérifiés par la base (RLS + `is_admin()`), pas seulement par l'interface.
+
+### Mise en place côté Supabase (déjà faite en production)
+
+1. Exécuter [supabase/migrations/20261130000000_back_office.sql](supabase/migrations/20261130000000_back_office.sql).
+2. Remplir la base avec le contenu actuel du site : `npm run seed` puis exécuter
+   [supabase/seed/content.sql](supabase/seed/content.sql) (ré-exécutable, n'écrase rien).
+3. Installer la fonction [supabase/functions/admin-users](supabase/functions/admin-users/index.ts)
+   (dossier `volumes/functions` du Supabase auto-hébergé).
+4. Autoriser les redirections : `ADDITIONAL_REDIRECT_URLS=https://group-precision.com/**,…`.
+
+Tests de la logique (traduction, formulaires, conversion des données) : `npm test`.
+
+## 6. Organisation du code
 
 | Dossier / fichier | Rôle |
 |---|---|

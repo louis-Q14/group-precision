@@ -21,6 +21,7 @@ export const TABLES = {
   Testimonial: 'testimonials',
   TeamMember: 'team_members',
   FAQ: 'faqs',
+  Metier: 'metiers',
 };
 
 const from = (entity) => requireSupabase().from(TABLES[entity]);

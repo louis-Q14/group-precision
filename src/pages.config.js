@@ -6,7 +6,6 @@
  * Pour ajouter une page : créer le fichier dans ./pages puis l'importer et l'ajouter ici.
  */
 import About from './pages/About';
-import Admin from './pages/Admin';
 import Blog from './pages/Blog';
 import Contact from './pages/Contact';
 import Home from './pages/Home';
@@ -18,7 +17,6 @@ import Layout from './Layout.jsx';
 
 export const PAGES = {
   About,
-  Admin,
   Blog,
   Contact,
   Home,

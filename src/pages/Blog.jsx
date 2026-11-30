@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { useLanguage } from '@/components/LanguageContext';
 import usePublicEntity from '@/hooks/usePublicEntity';
 import PageHero from '@/components/brand/PageHero';
+import { loc } from '@/lib/localize';
 
 const getCategories = (language) => [
   { id: 'all', name: language === 'FR' ? 'Tous' : 'All' },
@@ -19,13 +20,13 @@ const getCategories = (language) => [
   { id: 'case-study', name: language === 'FR' ? 'Études de cas' : 'Case studies' },
 ];
 
-// Fiche BlogPost (Admin) -> objet utilisé par la page
-const toArticle = (post) => ({
+// Article du back-office -> objet utilisé par la page, dans la langue du visiteur
+const toArticle = (post, language) => ({
   id: post.id,
   slug: post.slug || post.id,
-  title: post.title ?? '',
-  excerpt: post.excerpt ?? '',
-  content: post.content ?? '',
+  title: loc(post, 'title', language) ?? '',
+  excerpt: loc(post, 'excerpt', language) ?? '',
+  content: loc(post, 'content', language) ?? '',
   coverImage: post.cover_image,
   author: post.author,
   category: post.category,
@@ -122,7 +123,7 @@ export default function Blog() {
 
   // Seuls les articles marqués « Publié » dans l'Admin sont affichés
   const { items: posts, isLoading } = usePublicEntity('BlogPost', { filter: { is_published: true } });
-  const articles = posts.map(toArticle);
+  const articles = posts.map((post) => toArticle(post, language));
 
   const categories = getCategories(language);
   const dateLocale = language === 'FR' ? fr : enUS;

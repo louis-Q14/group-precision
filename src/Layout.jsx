@@ -17,12 +17,11 @@ function SkipLink() {
   );
 }
 
-function Shell({ children, currentPageName }) {
+function Shell({ children }) {
   const { theme } = useTheme();
-  // Site public en thème sombre ou clair, au choix du visiteur ; l'Admin reste neutre pour la saisie
-  const isPublic = currentPageName !== 'Admin';
-  const dark = isPublic && theme === 'dark';
-  const light = isPublic && theme === 'light';
+  // Site public en thème sombre ou clair, au choix du visiteur (le back-office a sa propre mise en page)
+  const dark = theme === 'dark';
+  const light = theme === 'light';
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle('theme-dark', dark);
@@ -32,7 +31,7 @@ function Shell({ children, currentPageName }) {
 
   return (
     <LanguageProvider>
-      <div className={`min-h-screen flex flex-col ${isPublic ? 'bg-black text-white' : 'bg-mist'}`}>
+      <div className="min-h-screen flex flex-col bg-black text-white">
         <SkipLink />
         <Header />
         <div id="contenu" className="flex-1">

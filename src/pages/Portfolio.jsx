@@ -8,6 +8,9 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { useLanguage } from '@/components/LanguageContext';
+import usePublicEntity from '@/hooks/usePublicEntity';
+import { loc } from '@/lib/localize';
+import { FALLBACK_PROJECTS } from '@/content/projects';
 
 // Composant pour le carrousel d'images animé
 function ImageCarousel({ images, title }) {
@@ -56,84 +59,31 @@ function ImageCarousel({ images, title }) {
   );
 }
 
-const baseProjects = [
-  {
-    id: 1,
-    title: 'Harchive',
-    client: 'Harchive',
-    category: 'web',
-    industry: 'tech',
-    description: 'Plateforme innovante visant à mettre en communication tous les acteurs de l\'éducation en République Démocratique du Congo et bien plus encore.',
-    image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop',
-    challenge: 'Connecter les différents acteurs du système éducatif congolais sur une plateforme unifiée.',
-    solution: 'Développement d\'une plateforme collaborative permettant aux enseignants, élèves, parents et institutions de communiquer efficacement.',
-    results: [
-      { label: 'Utilisateurs', value: 'En cours' },
-      { label: 'Universités', value: 'RDC' },
-    ],
-    testimonial: 'Une solution révolutionnaire pour l\'éducation en RDC.',
-    testimonialAuthor: 'Équipe Harchive',
-    technologies: ['Web', 'Mobile', 'Cloud'],
-    websiteUrl: 'https://www.harchive.net',
-  },
-  {
-    id: 2,
-    title: 'Terreau Fertile',
-    client: 'Terreau Fertile',
-    category: 'web',
-    industry: 'other',
-    description: 'Plateforme de soutien aux maraîchers facilitant l\'accès à la terre et au financement de court terme pour dynamiser l\'agriculture locale et promouvoir une production durable.',
-    image: '/images/a9e794b0a_1.jpg',
-    images: [
-      '/images/a9e794b0a_1.jpg',
-      '/images/69d2ef54e_2.jpg',
-      '/images/9591f7424_3.jpg',
-      '/images/a0341ecde_4.jpg',
-      '/images/691026fba_5.jpg',
-      '/images/5dc2bbcd3_6.jpg',
-      '/images/cc67569f6_7.jpg',
-      '/images/ac3c91785_8.jpg',
-      '/images/2f9178cdf_9.jpg',
-      '/images/486e5bc92_10.jpg',
-      '/images/f40cb40cb_11.jpg',
-    ],
-    challenge: 'Permettre aux maraîchers d\'accéder facilement à des terres cultivables et à des financements adaptés à leurs besoins.',
-    solution: 'Création d\'une plateforme connectant les maraîchers aux propriétaires fonciers et aux institutions de microfinance pour des solutions de financement court terme.',
-    results: [
-      { label: 'Secteur', value: 'Agriculture' },
-      { label: 'Impact', value: 'Durable' },
-    ],
-    testimonial: 'Une initiative qui transforme le quotidien des agriculteurs locaux.',
-    testimonialAuthor: 'Équipe Terreau Fertile',
-    technologies: [],
-  },
-];
-
-// Version anglaise des projets, indexée par identifiant
-const PROJECTS_EN = {
-  1: {
-    description: 'An innovative platform connecting everyone involved in education in the Democratic Republic of the Congo, and much more.',
-    challenge: 'Connecting the different players in the Congolese education system on a single platform.',
-    solution: 'A collaborative platform that lets teachers, students, parents and institutions communicate effectively.',
-    results: [
-      { label: 'Users', value: 'Ongoing' },
-      { label: 'Universities', value: 'DRC' },
-    ],
-    testimonial: 'A groundbreaking solution for education in the DRC.',
-    testimonialAuthor: 'Harchive team',
-  },
-  2: {
-    description: 'A platform supporting market gardeners with access to land and short-term financing, to boost local agriculture and promote sustainable production.',
-    challenge: 'Giving market gardeners easy access to farmland and to financing suited to their needs.',
-    solution: 'A platform connecting market gardeners with landowners and microfinance institutions for short-term financing.',
-    results: [
-      { label: 'Sector', value: 'Agriculture' },
-      { label: 'Impact', value: 'Sustainable' },
-    ],
-    testimonial: 'An initiative that is changing the daily lives of local farmers.',
-    testimonialAuthor: 'Terreau Fertile team',
-  },
-};
+// Ligne de la base (ou contenu par défaut) => forme attendue par la grille et la fiche projet
+function toProject(row, language) {
+  const en = language === 'EN';
+  const images = Array.isArray(row.images) ? row.images.filter(Boolean) : [];
+  return {
+    id: row.slug || row.id,
+    title: row.title,
+    client: row.client || row.title,
+    category: row.category,
+    industry: row.industry,
+    description: loc(row, 'description', language) ?? '',
+    challenge: loc(row, 'challenge', language) ?? '',
+    solution: loc(row, 'solution', language) ?? '',
+    testimonial: loc(row, 'testimonial', language) ?? '',
+    testimonialAuthor: loc(row, 'testimonial_author', language) ?? '',
+    results: (Array.isArray(row.metrics) ? row.metrics : []).map((m) => ({
+      label: (en && m.label_en) || m.label || '',
+      value: (en && m.value_en) || m.value || '',
+    })),
+    technologies: Array.isArray(row.technologies) ? row.technologies : [],
+    websiteUrl: row.website_url || null,
+    image: images[0] ?? '',
+    images: images.length > 1 ? images : null,
+  };
+}
 
 const TEXT = {
   FR: {
@@ -165,7 +115,13 @@ const TEXT = {
 export default function Portfolio() {
   const { language } = useLanguage();
   const tx = TEXT[language] || TEXT.FR;
-  const projects = language === 'EN' ? baseProjects.map((p) => ({ ...p, ...PROJECTS_EN[p.id] })) : baseProjects;
+  // Réalisations publiées du back-office, ou contenu par défaut tant que la table est vide
+  const { items: projectRows } = usePublicEntity('Project', {
+    filter: { is_published: true },
+    sortByOrder: true,
+    fallback: FALLBACK_PROJECTS,
+  });
+  const projects = projectRows.map((row) => toProject(row, language));
   const categories = Object.entries(tx.categories).map(([id, name]) => ({ id, name }));
   const industries = Object.entries(tx.industries).map(([id, name]) => ({ id, name }));
   const [activeCategory, setActiveCategory] = useState('all');
@@ -329,10 +285,14 @@ export default function Portfolio() {
                   ))}
                 </div>
                 
-                <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-6 mb-8">
-                  <p className="text-white italic mb-4">"{selectedProject.testimonial}"</p>
-                  <p className="text-white/40 text-sm">— {selectedProject.testimonialAuthor}</p>
-                </div>
+                {selectedProject.testimonial && (
+                  <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-6 mb-8">
+                    <p className="text-white italic mb-4">"{selectedProject.testimonial}"</p>
+                    {selectedProject.testimonialAuthor && (
+                      <p className="text-white/40 text-sm">— {selectedProject.testimonialAuthor}</p>
+                    )}
+                  </div>
+                )}
                 
                 <div className="flex flex-wrap gap-2 mb-6">
                   {selectedProject.technologies.map((tech) => (

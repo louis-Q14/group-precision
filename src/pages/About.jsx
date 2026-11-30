@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { useLanguage } from '@/components/LanguageContext';
 import Presentation from './Presentation';
 import usePublicEntity from '@/hooks/usePublicEntity';
+import { loc } from '@/lib/localize';
 import { getFallbackTeam } from '@/components/brand/team';
 
 const getValues = (language) => [
@@ -58,7 +59,7 @@ export default function About() {
   });
   // Les fiches Admin utilisent photo_url ; le contenu de repli utilise image
   const team = fromDatabase
-    ? teamRows.map((m) => ({ id: m.id, name: m.name, position: m.position, image: m.photo_url, linkedin: m.linkedin }))
+    ? teamRows.map((m) => ({ id: m.id, name: m.name, position: loc(m, 'position', language), image: m.photo_url, linkedin: m.linkedin }))
     : teamRows;
   const values = getValues(language);
   const timeline = getTimeline(language);

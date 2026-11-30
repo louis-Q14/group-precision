@@ -9,6 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { db } from '@/api/db';
+import { loc } from '@/lib/localize';
 import usePublicEntity from '@/hooks/usePublicEntity';
 import { useLanguage } from '@/components/LanguageContext';
 
@@ -86,7 +87,7 @@ export default function Testimonials() {
                   </div>
                   <Quote className="w-8 h-8 text-gold/30 mb-3" />
                   <p className="text-white/75 mb-6 leading-relaxed">
-                    "{testimonial.content}"
+                    "{loc(testimonial, 'content', language)}"
                   </p>
                   <div className="border-t pt-4">
                     <div className="font-semibold text-white">
@@ -94,7 +95,7 @@ export default function Testimonials() {
                     </div>
                     {(testimonial.position || testimonial.company) && (
                       <div className="text-sm text-white/50">
-                        {testimonial.position}{testimonial.position && testimonial.company && ', '}{testimonial.company}
+                        {[loc(testimonial, 'position', language), testimonial.company].filter(Boolean).join(', ')}
                       </div>
                     )}
                   </div>

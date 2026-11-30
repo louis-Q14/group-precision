@@ -4,7 +4,8 @@ import { toast } from 'sonner';
 import { createPageUrl } from '@/utils';
 import { db } from '@/api/db';
 import { useLanguage } from '@/components/LanguageContext';
-import { DOMAINS, domainCopy } from '@/components/brand/domains';
+import { domainCopy } from '@/components/brand/domains';
+import useDomains from '@/hooks/useDomains';
 
 const PLATFORMS = [
   { name: 'SombaTeka', url: 'https://www.sombateka.com' },
@@ -68,6 +69,7 @@ function FooterHeading({ children }) {
 
 export default function Footer() {
   const { language } = useLanguage();
+  const DOMAINS = useDomains();
   const copy = COPY[language] ?? COPY.FR;
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);

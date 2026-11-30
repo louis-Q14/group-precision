@@ -4,6 +4,7 @@ import { fr, enUS } from 'date-fns/locale';
 import { createPageUrl } from '@/utils';
 import { useLanguage } from '@/components/LanguageContext';
 import usePublicEntity from '@/hooks/usePublicEntity';
+import { loc } from '@/lib/localize';
 
 /**
  * Trois dernières actualités publiées (articles du blog).
@@ -49,8 +50,8 @@ export default function NewsSection() {
                     {format(new Date(post.created_at), 'd MMMM yyyy', { locale })}
                   </time>
                 )}
-                <h3 className="mt-2 text-xl font-semibold tracking-tight group-hover:underline underline-offset-4">{post.title}</h3>
-                {post.excerpt && <p className="mt-3 text-white/60 line-clamp-3">{post.excerpt}</p>}
+                <h3 className="mt-2 text-xl font-semibold tracking-tight group-hover:underline underline-offset-4">{loc(post, 'title', language)}</h3>
+                {post.excerpt && <p className="mt-3 text-white/60 line-clamp-3">{loc(post, 'excerpt', language)}</p>}
               </Link>
             </article>
           ))}
