@@ -18,6 +18,7 @@ const UPDATED_EN = '23 November 2026';
 const RCCM_URL = 'https://rccm.cd/?q=fQSysvGXsRE';
 const IDNAT_URL = 'https://rccm.cd/?q=C8O6zfWsiDH';
 const INPP_URL = 'https://rccm.cd/?q=6AuuwVD7KVp';
+const ONEM_URL = 'https://rccm.cd/?q=0KrOzDYfCG0';
 
 const IDENTIFICATION = [
   ['Dénomination sociale', 'PRECISION GROUP'],
@@ -26,7 +27,7 @@ const IDENTIFICATION = [
   ['RCCM', 'CD/KNG/RCCM/26-B-03806', RCCM_URL, 'Vérifier ce numéro sur le registre RCCM'],
   ['ID NAT', '01-H5300-N14651Z', IDNAT_URL, 'Vérifier cette identification nationale'],
   ['NIF', 'A2657548G'],
-  ['ONEM', '020355B26'],
+  ['ONEM', '020355B26', ONEM_URL, 'Vérifier ce numéro ONEM'],
   ['INPP', '182137,00', INPP_URL, 'Vérifier ce numéro INPP'],
   ['Site internet', SITE],
 ];
@@ -38,7 +39,7 @@ const IDENTIFICATION_EN = [
   ['Trade register (RCCM)', 'CD/KNG/RCCM/26-B-03806', RCCM_URL, 'Verify this number on the RCCM register'],
   ['National ID (ID NAT)', '01-H5300-N14651Z', IDNAT_URL, 'Verify this national identification number'],
   ['Tax number (NIF)', 'A2657548G'],
-  ['ONEM', '020355B26'],
+  ['ONEM', '020355B26', ONEM_URL, 'Verify this ONEM number'],
   ['INPP', '182137,00', INPP_URL, 'Verify this INPP number'],
   ['Website', SITE],
 ];
