@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Phone, Mail, Globe, MapPin, ExternalLink } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Phone, Mail, Globe, MapPin, ExternalLink, ChevronDown, ListOrdered } from 'lucide-react';
 import PageHero from '@/components/brand/PageHero';
 import { useLanguage } from '@/components/LanguageContext';
 
@@ -70,10 +70,10 @@ const ARTICLES = [
 
 function Article({ index, id, title, label = 'Article', children }) {
   return (
-    <section id={id} aria-labelledby={`${id}-titre`} className="scroll-mt-28 py-14 first:pt-0 border-t border-white/10 first:border-t-0">
+    <section id={id} aria-labelledby={`${id}-titre`} className="scroll-mt-36 lg:scroll-mt-28 py-10 sm:py-14 first:pt-0 border-t border-white/10 first:border-t-0">
       <p className="text-sm text-white/45 tabular">{label} {index}</p>
-      <h2 id={`${id}-titre`} className="mt-2 text-title font-semibold text-gradient">{title}</h2>
-      <div className="mt-8 space-y-5 text-white/70 leading-relaxed">{children}</div>
+      <h2 id={`${id}-titre`} className="mt-2 text-title font-semibold text-gradient break-words">{title}</h2>
+      <div className="mt-6 sm:mt-8 space-y-5 text-white/70 leading-relaxed break-words">{children}</div>
     </section>
   );
 }
@@ -111,19 +111,19 @@ function IdentificationTable({ rows }) {
   return (
     <dl className="rounded-2xl border border-white/10 overflow-hidden divide-y divide-white/10">
       {rows.map(([label, value, href, linkTitle]) => (
-        <div key={label} className="grid sm:grid-cols-[13rem_1fr] gap-1 sm:gap-6 px-5 py-4 bg-white/[0.02] even:bg-white/[0.04]">
+        <div key={label} className="grid sm:grid-cols-[13rem_1fr] gap-1 sm:gap-6 px-4 sm:px-5 py-3.5 sm:py-4 bg-white/[0.02] even:bg-white/[0.04]">
           <dt className="text-sm text-white/50">{label}</dt>
-          <dd className="text-white tabular">
+          <dd className="min-w-0 text-white tabular [overflow-wrap:anywhere]">
             {href ? (
               <a
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
                 title={linkTitle}
-                className="inline-flex items-center gap-1.5 underline underline-offset-4 decoration-white/30 hover:decoration-white"
+                className="underline underline-offset-4 decoration-white/30 hover:decoration-white"
               >
                 {value}
-                <ExternalLink className="h-3.5 w-3.5 text-white/60" aria-hidden="true" />
+                <ExternalLink className="ml-1.5 inline-block h-3.5 w-3.5 align-[-0.1em] text-white/60" aria-hidden="true" />
                 <span className="sr-only">({linkTitle})</span>
               </a>
             ) : value}
@@ -148,9 +148,9 @@ function ContactCards({ labels, address }) {
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5">
               <Icon className="h-4 w-4 text-white" aria-hidden="true" />
             </span>
-            <span>
+            <span className="min-w-0">
               <span className="block text-sm text-white/50">{label}</span>
-              <span className="block text-white break-words">{value}</span>
+              <span className="block text-white [overflow-wrap:anywhere]">{value}</span>
             </span>
           </>
         );
@@ -172,7 +172,7 @@ function RightsGrid({ rights }) {
   return (
     <div className="grid sm:grid-cols-2 gap-3">
       {rights.map(([right, text]) => (
-        <div key={right} className="rounded-2xl glass p-5">
+        <div key={right} className="rounded-2xl glass p-4 sm:p-5">
           <p className="font-semibold text-white">{right}</p>
           <p className="mt-1.5 text-sm text-white/60">{text}</p>
         </div>
@@ -186,7 +186,7 @@ function RightsGrid({ rights }) {
 function BodyFR() {
   return (
     <>
-        <div className="rounded-2xl glass p-6 lg:p-8 space-y-4 text-white/75 leading-relaxed mb-16">
+        <div className="rounded-2xl glass p-5 sm:p-6 lg:p-8 space-y-4 text-white/75 leading-relaxed break-words mb-10 lg:mb-16">
           <p>
             Conformément aux dispositions légales et réglementaires applicables en République Démocratique du Congo,
             notamment l'Ordonnance-loi n° 23/010 du 13 mars 2023 portant Code du numérique, les présentes mentions
@@ -518,7 +518,7 @@ function BodyFR() {
           </p>
         </Article>
 
-        <p className="mt-6 pt-8 border-t border-white/10 text-right text-white/50 italic">
+        <p className="mt-6 pt-8 border-t border-white/10 text-center sm:text-right text-sm sm:text-base text-white/50 italic">
           PRECISION GROUP — Kinshasa, République Démocratique du Congo
         </p>
     </>
@@ -530,7 +530,7 @@ function BodyFR() {
 function BodyEN() {
   return (
     <>
-      <div className="rounded-2xl glass p-6 lg:p-8 space-y-4 text-white/75 leading-relaxed mb-16">
+      <div className="rounded-2xl glass p-5 sm:p-6 lg:p-8 space-y-4 text-white/75 leading-relaxed break-words mb-10 lg:mb-16">
         <p className="text-sm text-white/55">
           This English translation is provided for convenience. Only the French version is legally binding.
         </p>
@@ -825,7 +825,7 @@ function BodyEN() {
         </p>
       </Article>
 
-      <p className="mt-6 pt-8 border-t border-white/10 text-right text-white/50 italic">
+      <p className="mt-6 pt-8 border-t border-white/10 text-center sm:text-right text-sm sm:text-base text-white/50 italic">
         PRECISION GROUP — Kinshasa, Democratic Republic of the Congo
       </p>
     </>
@@ -834,24 +834,102 @@ function BodyEN() {
 
 /* ---------- Sommaire qui suit la lecture ---------- */
 
-// Réobservé à chaque changement de langue : les sections sont alors recréées
+// Article actif : le dernier dont le haut a franchi 35 % de la hauteur d'écran.
+// Recalculé à chaque défilement (et au changement de langue, les sections étant recréées).
 function useActiveArticle(language) {
   const [active, setActive] = useState(ARTICLES[0].id);
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
-      },
-      { rootMargin: '-20% 0px -65% 0px' },
-    );
-    ARTICLES.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.35;
+      let current = ARTICLES[0].id;
+      for (const { id } of ARTICLES) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, [language]);
   return active;
+}
+
+function TocList({ articles, active, className = '', onNavigate }) {
+  return (
+    <ol className={`space-y-1 text-sm ${className}`}>
+      {articles.map((a, i) => (
+        <li key={a.id}>
+          <a
+            href={`#${a.id}`}
+            onClick={onNavigate}
+            aria-current={active === a.id ? 'true' : undefined}
+            className={`flex gap-3 rounded-lg px-3 py-2.5 lg:py-2 transition-colors ${
+              active === a.id ? 'bg-white/10 text-white' : 'text-white/55 hover:text-white hover:bg-white/5'
+            }`}
+          >
+            <span className="tabular text-white/40">{i + 1}</span>
+            {a.title}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function MobileToc({ articles, active, en }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  const index = Math.max(0, articles.findIndex((a) => a.id === active));
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    const onPointer = (e) => ref.current && !ref.current.contains(e.target) && setOpen(false);
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointer);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointer);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative lg:hidden">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls="sommaire-mobile"
+        className="flex w-full items-center gap-3 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-left"
+      >
+        <ListOrdered className="h-4 w-4 shrink-0 text-white/60" aria-hidden="true" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-xs text-white/45">{en ? 'Contents' : 'Sommaire'} · {index + 1}/{articles.length}</span>
+          <span className="block truncate text-sm text-white">{articles[index]?.title}</span>
+        </span>
+        <ChevronDown className={`h-4 w-4 shrink-0 text-white/60 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+      </button>
+      {open && (
+        <div
+          id="sommaire-mobile"
+          className="absolute inset-x-0 top-full mt-2 max-h-[60vh] overflow-y-auto rounded-2xl border border-white/15 bg-black p-2 shadow-2xl"
+        >
+          <TocList articles={articles} active={active} onNavigate={() => setOpen(false)} />
+        </div>
+      )}
+    </div>
+  );
 }
 
 export default function MentionsLegales() {
@@ -869,27 +947,16 @@ export default function MentionsLegales() {
           : `Site internet ${SITE} — PRECISION GROUP. Dernière mise à jour : ${UPDATED}.`}
       />
 
-      <div className="max-w-[1600px] mx-auto px-5 lg:px-10 2xl:px-12 py-16 lg:py-24 grid lg:grid-cols-12 gap-x-12 gap-y-10">
-        {/* Sommaire */}
-        <nav aria-label={en ? 'Legal notice contents' : 'Sommaire des mentions légales'} className="lg:col-span-3">
-          <div className="lg:sticky lg:top-28 rounded-2xl glass p-5">
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-10 2xl:px-12 pb-12 sm:pb-16 lg:py-24 grid lg:grid-cols-12 gap-x-12 gap-y-8 lg:gap-y-10">
+        {/* Sommaire : barre repliable fixée sous l'en-tête sur mobile, colonne collante sur grand écran */}
+        <nav
+          aria-label={en ? 'Legal notice contents' : 'Sommaire des mentions légales'}
+          className="sticky top-16 z-30 -mx-5 px-5 py-3 bg-black/85 backdrop-blur-xl border-b border-white/10 lg:static lg:z-auto lg:mx-0 lg:p-0 lg:bg-transparent lg:backdrop-blur-none lg:border-0 lg:col-span-3"
+        >
+          <MobileToc articles={articles} active={active} en={en} />
+          <div className="hidden lg:block lg:sticky lg:top-28 rounded-2xl glass p-5">
             <p className="text-sm font-medium text-white">{en ? 'Contents' : 'Sommaire'}</p>
-            <ol className="mt-4 space-y-1 text-sm">
-              {articles.map((a, i) => (
-                <li key={a.id}>
-                  <a
-                    href={`#${a.id}`}
-                    aria-current={active === a.id ? 'true' : undefined}
-                    className={`flex gap-3 rounded-lg px-3 py-2 transition-colors ${
-                      active === a.id ? 'bg-white/10 text-white' : 'text-white/55 hover:text-white hover:bg-white/5'
-                    }`}
-                  >
-                    <span className="tabular text-white/40">{i + 1}</span>
-                    {a.title}
-                  </a>
-                </li>
-              ))}
-            </ol>
+            <TocList articles={articles} active={active} className="mt-4" />
           </div>
         </nav>
 
