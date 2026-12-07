@@ -240,10 +240,10 @@ export default function Portfolio() {
 
       {/* Project Detail Modal */}
       <Dialog open={!!selectedProject} onOpenChange={() => setSelectedProject(null)}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto p-0">
+        <DialogContent className="w-[94vw] max-w-[1280px] sm:max-w-[1280px] max-h-[92vh] overflow-y-auto p-0">
           {selectedProject && (
             <div>
-              <div className="relative h-[300px]">
+              <div className="relative h-[260px] sm:h-[380px] lg:h-[480px]">
                 {selectedProject.images ? (
                   <ImageCarousel images={selectedProject.images} title={selectedProject.title} />
                 ) : (
@@ -254,32 +254,32 @@ export default function Portfolio() {
                   />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6">
+                <div className="absolute bottom-6 left-6 right-6 sm:bottom-8 sm:left-10 sm:right-10">
                   <Badge className="mb-3 bg-white/20 text-white border-0">
                     {selectedProject.client}
                   </Badge>
-                  <h2 className="text-3xl font-semibold tracking-tight text-white">{selectedProject.title}</h2>
+                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white">{selectedProject.title}</h2>
                 </div>
               </div>
               
-              <div className="p-8">
-                <p className="text-lg text-white/60 mb-8">{selectedProject.description}</p>
+              <div className="p-6 sm:p-10 lg:p-12">
+                <p className="text-lg lg:text-xl text-white/60 mb-10">{selectedProject.description}</p>
                 
-                <div className="grid md:grid-cols-2 gap-8 mb-8">
+                <div className="grid md:grid-cols-2 gap-8 lg:gap-12 mb-10">
                   <div>
-                    <h3 className="font-semibold text-white mb-2">{tx.challenge}</h3>
-                    <p className="text-white/60">{selectedProject.challenge}</p>
+                    <h3 className="text-lg font-semibold text-white mb-3">{tx.challenge}</h3>
+                    <p className="text-white/60 lg:text-lg leading-relaxed">{selectedProject.challenge}</p>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-white mb-2">{tx.solution}</h3>
-                    <p className="text-white/60">{selectedProject.solution}</p>
+                    <h3 className="text-lg font-semibold text-white mb-3">{tx.solution}</h3>
+                    <p className="text-white/60 lg:text-lg leading-relaxed">{selectedProject.solution}</p>
                   </div>
                 </div>
                 
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                   {selectedProject.results.map((metric) => (
                     <div key={metric.label} className="bg-white/[0.04] rounded-xl p-4 text-center">
-                      <div className="text-2xl font-semibold tracking-tight text-gold">{metric.value}</div>
+                      <div className="text-2xl lg:text-3xl font-semibold tracking-tight text-gold">{metric.value}</div>
                       <div className="text-sm text-white/60">{metric.label}</div>
                     </div>
                   ))}
