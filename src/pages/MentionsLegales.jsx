@@ -894,7 +894,7 @@ export default function MentionsLegales() {
         </nav>
 
         {/* Texte */}
-        <div className="lg:col-span-9 max-w-3xl">
+        <div className="lg:col-span-9">
           {en ? <BodyEN /> : <BodyFR />}
         </div>
       </div>
