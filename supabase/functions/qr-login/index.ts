@@ -15,14 +15,15 @@
 //   { action: 'revoke' }        administrateur connecté : supprime son QR code.
 //
 // Variables d'environnement : SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (fournies par Supabase),
-// QR_LOGIN_SECRET (obligatoire, 32 caractères aléatoires minimum ; la changer invalide tous
-// les QR codes), ALLOWED_ORIGINS (défaut *).
+// QR_LOGIN_SECRET (32 caractères aléatoires minimum ; à défaut, la clé est dérivée de JWT_SECRET,
+// le secret maître du serveur, toujours présent ; changer l'un ou l'autre invalide tous les
+// QR codes), ALLOWED_ORIGINS (défaut *).
 
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
-const QR_LOGIN_SECRET = Deno.env.get('QR_LOGIN_SECRET') ?? '';
+const QR_LOGIN_SECRET = Deno.env.get('QR_LOGIN_SECRET') || Deno.env.get('JWT_SECRET') || '';
 const ALLOWED_ORIGINS = (Deno.env.get('ALLOWED_ORIGINS') || '*').split(',').map((o) => o.trim()).filter(Boolean);
 
 const PREFIX = 'PGQR1.';
@@ -126,7 +127,7 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers });
   if (req.method !== 'POST') return reply({ success: false, error: 'Méthode non autorisée' }, 405);
   if (!SUPABASE_URL || !SERVICE_ROLE_KEY || QR_LOGIN_SECRET.length < 32) {
-    console.error('qr-login : SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY ou QR_LOGIN_SECRET (32 caractères min.) manquant');
+    console.error('qr-login : SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY ou QR_LOGIN_SECRET / JWT_SECRET (32 caractères min.) manquant');
     return reply({ success: false, error: 'Connexion par QR code indisponible.' }, 500);
   }
 

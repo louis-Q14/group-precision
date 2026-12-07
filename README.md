@@ -165,9 +165,9 @@ Mise en place (Supabase auto-hébergé) :
 
 1. Exécuter [supabase/migrations/20261207000000_qr_login.sql](supabase/migrations/20261207000000_qr_login.sql) (SQL Editor).
 2. Copier [supabase/functions/qr-login](supabase/functions/qr-login/index.ts) dans `volumes/functions/qr-login`.
-3. Ajouter au service *functions* la variable `QR_LOGIN_SECRET` : 32 caractères aléatoires minimum
-   (par exemple `openssl rand -base64 48`). La changer invalide tous les QR codes existants.
-4. Redémarrer le service *functions*.
+3. Facultatif : variable `QR_LOGIN_SECRET` sur le service *functions* (32 caractères aléatoires
+   minimum). Sans elle, la clé est dérivée de `JWT_SECRET`. Changer la clé invalide tous les QR codes.
+   La fonction est prise en compte sans redémarrage.
 
 ### Mise en place côté Supabase (déjà faite en production)
 
