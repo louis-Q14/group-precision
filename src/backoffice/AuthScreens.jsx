@@ -117,7 +117,7 @@ function ForgotPassword({ onBack }) {
       console.error('Réinitialisation :', err);
       setError(err?.status === 429
         ? 'Trop de demandes. Patientez quelques minutes avant de réessayer.'
-        : 'Envoi impossible pour le moment. Connectez-vous avec votre QR code, ou demandez un lien à un autre administrateur.');
+        : 'L’envoi d’emails n’est pas disponible pour le moment. Demandez à un autre administrateur un lien de réinitialisation (page Administrateurs). Si vous avez déjà créé votre QR code personnel, vous pouvez aussi vous connecter avec.');
     } finally {
       setBusy(false);
     }
