@@ -137,6 +137,21 @@ Espace d'administration du site : **https://group-precision.com/back-office** (l
   et se transmettent à la personne concernée. Ils sont à usage unique et expirent sous 24 h.
 - Les droits sont vérifiés par la base (RLS + `is_admin()`), pas seulement par l'interface.
 
+### Mots de passe et « Mot de passe oublié »
+
+- Les mots de passe ne sont jamais stockés en clair : Supabase Auth (GoTrue) les **hache avec
+  bcrypt** (salé) dans `auth.users.encrypted_password`. Le site ne les enregistre nulle part.
+- Règles appliquées à la création : 12 caractères minimum (72 max., limite de bcrypt), lettres
+  et chiffres ou symboles, pas l'adresse email ni un mot courant. Pour les imposer aussi côté
+  serveur, ajouter au service *auth* : `GOTRUE_PASSWORD_MIN_LENGTH=12` et
+  `GOTRUE_PASSWORD_REQUIRED_CHARACTERS=abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789`.
+- **Mot de passe oublié** (écran de connexion) : Supabase envoie un lien à usage unique vers
+  `/back-office/mot-de-passe`. Il faut un serveur d'envoi configuré sur le service *auth*
+  (`GOTRUE_SMTP_HOST`, `GOTRUE_SMTP_PORT`, `GOTRUE_SMTP_USER`, `GOTRUE_SMTP_PASS`,
+  `GOTRUE_SMTP_ADMIN_EMAIL`) et l'adresse `https://group-precision.com/back-office/mot-de-passe`
+  dans `ADDITIONAL_REDIRECT_URLS`. Sans SMTP, l'écran propose de se connecter par QR code ou de
+  demander un lien à un autre administrateur.
+
 ### Connexion par QR code
 
 Chaque administrateur peut créer son QR code personnel (page **Administrateurs** > *Mon QR code

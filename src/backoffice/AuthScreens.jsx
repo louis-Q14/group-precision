@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { KeyRound, Loader2, QrCode } from 'lucide-react';
+import { ArrowLeft, KeyRound, Loader2, MailCheck, QrCode } from 'lucide-react';
 import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -75,16 +75,89 @@ function QrLogin() {
 }
 
 export function LoginScreen() {
-  const [mode, setMode] = useState('password');
+  const [mode, setMode] = useState('password'); // password | qr | forgot
+  if (mode === 'forgot') {
+    return (
+      <AuthCard title="Mot de passe oublié" text="Recevez par email un lien pour choisir un nouveau mot de passe.">
+        <ForgotPassword onBack={() => setMode('password')} />
+      </AuthCard>
+    );
+  }
   return (
     <AuthCard title="Connexion" text="Espace réservé à l’équipe PRECISION.">
       <LoginTabs mode={mode} onChange={setMode} />
-      {mode === 'qr' ? <QrLogin /> : <PasswordLogin />}
+      {mode === 'qr' ? <QrLogin /> : <PasswordLogin onForgot={() => setMode('forgot')} />}
     </AuthCard>
   );
 }
 
-function PasswordLogin() {
+/**
+ * Demande de réinitialisation : Supabase envoie un lien à usage unique et limité dans le temps
+ * vers /back-office/mot-de-passe. La réponse est identique que le compte existe ou non, pour ne
+ * pas révéler quelles adresses ont un compte.
+ */
+function ForgotPassword({ onBack }) {
+  const [email, setEmail] = useState('');
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setError('');
+    try {
+      const { error: resetError } = await requireSupabase().auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: `${window.location.origin}/back-office/mot-de-passe`,
+      });
+      if (resetError) throw resetError;
+      setSent(true);
+    } catch (err) {
+      console.error('Réinitialisation :', err);
+      setError(err?.status === 429
+        ? 'Trop de demandes. Patientez quelques minutes avant de réessayer.'
+        : 'Envoi impossible pour le moment. Connectez-vous avec votre QR code, ou demandez un lien à un autre administrateur.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const back = (
+    <button type="button" onClick={onBack} className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white">
+      <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Retour à la connexion
+    </button>
+  );
+
+  if (sent) {
+    return (
+      <div className="space-y-5">
+        <p className="flex gap-3 text-sm text-white/70">
+          <MailCheck className="mt-0.5 h-5 w-5 shrink-0 text-white" aria-hidden="true" />
+          <span>Si un compte existe pour {email.trim()}, un email vient d’être envoyé. Le lien ne fonctionne qu’une fois et expire rapidement. Pensez à vérifier vos courriers indésirables.</span>
+        </p>
+        {back}
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={submit} className="space-y-4">
+      <div className="space-y-2">
+        <Label htmlFor="bo-forgot-email">Email</Label>
+        <Input id="bo-forgot-email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} className="bg-white/[0.03]" />
+      </div>
+      {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
+      <button type="submit" disabled={busy} className={primaryButton}>
+        {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+        Envoyer le lien
+      </button>
+      {back}
+    </form>
+  );
+}
+
+function PasswordLogin({ onForgot }) {
   const { signIn } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -122,7 +195,9 @@ function PasswordLogin() {
         {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
         Se connecter
       </button>
-      <p className="text-xs text-white/45">Mot de passe oublié ? Demandez à un autre administrateur un lien de réinitialisation (page Administrateurs).</p>
+      <button type="button" onClick={onForgot} className="block w-full text-center text-sm text-white/60 underline-offset-4 hover:text-white hover:underline">
+        Mot de passe oublié ?
+      </button>
     </form>
   );
 }
@@ -132,6 +207,23 @@ const linkError = () => {
   const params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
   return params.get('error_description');
 };
+
+// Règles du mot de passe (à doubler côté serveur : GOTRUE_PASSWORD_MIN_LENGTH, voir README)
+const MIN_PASSWORD = 12;
+const COMMON = ['password', 'motdepasse', 'azerty', 'qwerty', '123456', 'precision', 'admin', 'welcome', 'bienvenue'];
+
+export function passwordProblem(password, email = '') {
+  if (password.length < MIN_PASSWORD) return `${MIN_PASSWORD} caractères minimum.`;
+  if (password.length > 72) return '72 caractères maximum.';
+  if (!/[a-zA-Z\u00C0-\u024F]/.test(password) || !/[^a-zA-Z\u00C0-\u024F]/.test(password)) {
+    return 'Mélangez des lettres avec des chiffres ou des symboles.';
+  }
+  const lower = password.toLowerCase();
+  const name = email.split('@')[0].toLowerCase();
+  if (name.length >= 4 && lower.includes(name)) return 'Le mot de passe ne doit pas contenir votre adresse email.';
+  if (COMMON.some((word) => lower.includes(word)) || /^(.)\1+$/.test(password)) return 'Mot de passe trop courant : choisissez-en un autre.';
+  return '';
+}
 
 export function SetPasswordScreen() {
   const { session, user } = useAuth();
@@ -155,7 +247,8 @@ export function SetPasswordScreen() {
   const submit = async (e) => {
     e.preventDefault();
     if (busy) return;
-    if (password.length < 10) return setError('10 caractères minimum.');
+    const problem = passwordProblem(password, user?.email ?? '');
+    if (problem) return setError(problem);
     if (password !== confirm) return setError('Les deux mots de passe ne correspondent pas.');
     setBusy(true);
     setError('');
@@ -175,8 +268,8 @@ export function SetPasswordScreen() {
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="bo-new-password">Nouveau mot de passe</Label>
-          <Input id="bo-new-password" type="password" autoComplete="new-password" required minLength={10} value={password} onChange={(e) => setPassword(e.target.value)} className="bg-white/[0.03]" />
-          <p className="text-xs text-white/45">10 caractères minimum. Une phrase de passe est plus simple à retenir.</p>
+          <Input id="bo-new-password" type="password" autoComplete="new-password" required minLength={MIN_PASSWORD} maxLength={72} value={password} onChange={(e) => setPassword(e.target.value)} className="bg-white/[0.03]" />
+          <p className="text-xs text-white/45">12 caractères minimum, avec des lettres et des chiffres ou symboles. Une phrase de passe est plus simple à retenir.</p>
         </div>
         <div className="space-y-2">
           <Label htmlFor="bo-confirm-password">Confirmation</Label>
