@@ -243,7 +243,7 @@ function BodyFR() {
           <List
             items={[
               <><Term>Nom et prénom :</Term> Louis-Quatorze Kazadi</>,
-              <><Term>Qualité :</Term> Gérant / Directeur général — CEO & Fondateur de PRECISION GROUP</>,
+              <><Term>Qualité :</Term> CEO & Fondateur de PRECISION GROUP</>,
               <><Term>Contact :</Term> <MailLink /></>,
             ]}
           />
@@ -584,7 +584,7 @@ function BodyEN() {
         <List
           items={[
             <><Term>Name:</Term> Louis-Quatorze Kazadi</>,
-            <><Term>Position:</Term> Manager / Managing Director — CEO & Founder of PRECISION GROUP</>,
+            <><Term>Position:</Term> CEO & Founder of PRECISION GROUP</>,
             <><Term>Contact:</Term> <MailLink /></>,
           ]}
         />
