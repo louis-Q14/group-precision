@@ -103,7 +103,7 @@ export default function Services() {
 
       {/* Services et plateformes : cartes beige empilées sur le fond noir du site */}
       <section className="py-16 lg:py-24">
-        <div className="max-w-6xl mx-auto px-5 lg:px-8">
+        <div className="max-w-[1600px] mx-auto px-5 lg:px-10 2xl:px-12">
           <div className="flex flex-wrap justify-center gap-2" role="tablist" aria-label={ui.tabs}>
             {visibleCategories.map((category) => (
               <button
@@ -167,7 +167,7 @@ export default function Services() {
 
       {/* Méthode : une vraie séquence, d'où la numérotation */}
       <section className="border-t border-white/10 py-24">
-        <div className="max-w-6xl mx-auto px-5 lg:px-8">
+        <div className="max-w-[1600px] mx-auto px-5 lg:px-10 2xl:px-12">
           <h2 className="text-display font-semibold text-gradient">{ui.method}</h2>
           <ol className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {(processSteps[language] || processSteps.FR).map((step) => (

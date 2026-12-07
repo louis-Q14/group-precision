@@ -52,7 +52,7 @@ export default function HeroSection() {
       <div className="absolute -z-10 left-1/2 -translate-x-1/2 -top-40 h-[520px] w-[900px] max-w-[140vw] glow" aria-hidden="true" />
       <div className="absolute -z-10 left-1/2 -translate-x-1/2 top-0 h-px w-[60%] bg-gradient-to-r from-transparent via-white/50 to-transparent" aria-hidden="true" />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-8 pt-20 lg:pt-28 pb-20 text-center">
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-10 2xl:px-12 pt-20 lg:pt-28 pb-20 text-center">
         <motion.p {...enter(0)} className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-sm text-white/75">
           <span className="relative flex h-2 w-2" aria-hidden="true">
             <span className="absolute inline-flex h-full w-full rounded-full bg-white opacity-60 motion-safe:animate-ping" />

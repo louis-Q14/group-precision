@@ -19,7 +19,7 @@ export default function TestimonialsSection() {
 
   return (
     <section className="bg-black text-white py-24 lg:py-32 border-t border-white/10">
-      <div className="max-w-6xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12">
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-10 2xl:px-12 grid lg:grid-cols-12 gap-12">
         <figure className="lg:col-span-7">
           <blockquote className="text-[clamp(1.4rem,2.4vw,2.1rem)] font-medium tracking-tight leading-snug">
             « {loc(main, 'content', language)} »

@@ -197,7 +197,7 @@ export default function Contact() {
 
       {/* Coordonnées + formulaire, réunis dans une seule carte */}
       <section className="py-16 lg:py-20">
-        <div className="max-w-6xl mx-auto px-5 lg:px-8">
+        <div className="max-w-[1600px] mx-auto px-5 lg:px-10 2xl:px-12">
           <div className="grid lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
             {/* Coordonnées */}
             <aside className="border-b border-white/10 bg-white/[0.03] p-8 lg:border-b-0 lg:border-r lg:p-9">

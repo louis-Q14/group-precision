@@ -622,7 +622,7 @@ export default function Presentation() {
 
       {/* Company Overview */}
       <section className="py-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1600px] mx-auto px-6 lg:px-10 2xl:px-12">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
             >
@@ -666,7 +666,7 @@ export default function Presentation() {
 
       {/* Services */}
       <section className="py-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1600px] mx-auto px-6 lg:px-10 2xl:px-12">
           <div className="text-center mb-12">
             <h2 className="text-3xl lg:text-4xl font-semibold tracking-tight text-white mb-4">
               {tx.servicesTitle}
@@ -782,7 +782,7 @@ export default function Presentation() {
 
       {/* Platforms */}
       <section className="py-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1600px] mx-auto px-6 lg:px-10 2xl:px-12">
           <div className="text-center mb-12">
             <h2 className="text-3xl lg:text-4xl font-semibold tracking-tight text-white mb-4">
               {tx.productsTitle}
@@ -913,7 +913,7 @@ export default function Presentation() {
 
       {/* Process */}
       <section className="py-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1600px] mx-auto px-6 lg:px-10 2xl:px-12">
           <div className="text-center mb-16">
             <motion.h2
               className="text-3xl lg:text-4xl font-semibold tracking-tight text-white mb-4"

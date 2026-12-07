@@ -22,7 +22,7 @@ export default function NewsSection() {
 
   return (
     <section className="bg-black text-white py-24 lg:py-32 border-t border-white/10">
-      <div className="max-w-6xl mx-auto px-5 lg:px-8">
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-10 2xl:px-12">
         <div className="flex items-end justify-between gap-6 mb-12">
           <div>
             <h2 className="text-display font-semibold text-gradient">{language === 'FR' ? 'Actualités' : 'News'}</h2>

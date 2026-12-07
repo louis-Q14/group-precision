@@ -76,7 +76,7 @@ export default function PlatformsSection() {
   return (
     <section id="plateformes" className="relative isolate overflow-hidden bg-black text-white py-24 lg:py-32 border-t border-white/10 scroll-mt-20">
       <div className="absolute -z-10 right-[-10%] top-10 h-[420px] w-[620px] glow" aria-hidden="true" />
-      <div className="max-w-6xl mx-auto px-5 lg:px-8">
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-10 2xl:px-12">
         <Reveal className="max-w-2xl">
           <h2 className="text-display font-semibold text-gradient">{copy.title}</h2>
           <p className="mt-5 text-lede text-white/60">{copy.lede}</p>

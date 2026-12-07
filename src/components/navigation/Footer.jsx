@@ -94,7 +94,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-black text-white/55 text-[0.95rem] border-t border-white/10">
-      <div className="max-w-6xl mx-auto px-5 lg:px-8 pt-16 pb-8">
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-10 2xl:px-12 pt-16 pb-8">
         <div className="grid grid-cols-[minmax(0,1fr)] sm:grid-cols-2 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
             <img src="/images/precision-logo.png" alt="PRECISION Group" className="h-6 w-auto invert light:invert-0" />

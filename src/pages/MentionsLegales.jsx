@@ -869,7 +869,7 @@ export default function MentionsLegales() {
           : `Site internet ${SITE} — PRECISION GROUP. Dernière mise à jour : ${UPDATED}.`}
       />
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-x-12 gap-y-10">
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-10 2xl:px-12 py-16 lg:py-24 grid lg:grid-cols-12 gap-x-12 gap-y-10">
         {/* Sommaire */}
         <nav aria-label={en ? 'Legal notice contents' : 'Sommaire des mentions légales'} className="lg:col-span-3">
           <div className="lg:sticky lg:top-28 rounded-2xl glass p-5">

@@ -12,7 +12,7 @@ export default function PageHero({ title, lede, children }) {
     <section className="relative isolate overflow-hidden bg-black text-white border-b border-white/10">
       <div className="absolute inset-0 -z-10 bg-grid" aria-hidden="true" />
       <div className="absolute -z-10 left-1/2 -translate-x-1/2 -top-48 h-[440px] w-[820px] max-w-[150vw] glow" aria-hidden="true" />
-      <div className="max-w-6xl mx-auto px-5 lg:px-8 pt-8 pb-16 lg:pb-24">
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-10 2xl:px-12 pt-8 pb-16 lg:pb-24">
         <nav aria-label={language === 'FR' ? 'Fil d’Ariane' : 'Breadcrumb'}>
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/45">
             <li>

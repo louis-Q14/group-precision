@@ -163,7 +163,7 @@ export default function Blog() {
       {/* Featured Articles */}
       {!isFiltering && featuredArticles.length > 0 && (
         <section className="py-16 border-b">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="max-w-[1600px] mx-auto px-6 lg:px-10 2xl:px-12">
             <h2 className="text-2xl font-semibold tracking-tight text-white mb-8">
               {language === 'FR' ? 'À la une' : 'Featured'}
             </h2>
@@ -225,7 +225,7 @@ export default function Blog() {
 
       {/* All Articles */}
       <section className="py-16">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1600px] mx-auto px-6 lg:px-10 2xl:px-12">
           {/* Filters */}
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-12">
             <div className="flex flex-wrap gap-2">

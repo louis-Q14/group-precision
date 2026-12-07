@@ -15,7 +15,7 @@ export default function ServicesSection() {
 
   return (
     <section className="relative bg-black text-white py-24 lg:py-32">
-      <div className="max-w-6xl mx-auto px-5 lg:px-8">
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-10 2xl:px-12">
         <Reveal className="max-w-2xl">
           <h2 className="text-display font-semibold text-gradient">
             {language === 'FR' ? 'Cinq métiers, une seule équipe' : 'Five lines of work, one team'}

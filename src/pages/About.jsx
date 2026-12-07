@@ -75,7 +75,7 @@ export default function About() {
 
       {/* Qui nous sommes */}
       <section className=" py-24 lg:py-28">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+        <div className="max-w-[1600px] mx-auto px-6 lg:px-10 2xl:px-12 grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
             <h2 className="text-title text-white">
               {language === 'FR' ? 'Une équipe pluridisciplinaire à Kinshasa' : 'A multidisciplinary team in Kinshasa'}
@@ -116,7 +116,7 @@ export default function About() {
 
       {/* Values */}
       <section className="py-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1600px] mx-auto px-6 lg:px-10 2xl:px-12">
           <div className="text-center mb-16">
             <motion.h2
               className="text-3xl lg:text-4xl font-semibold tracking-tight text-white mb-4"
@@ -149,7 +149,7 @@ export default function About() {
 
       {/* Timeline */}
       <section className="py-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1600px] mx-auto px-6 lg:px-10 2xl:px-12">
           <div className="text-center mb-16">
             <motion.h2
               className="text-3xl lg:text-4xl font-semibold tracking-tight text-white mb-4"
@@ -185,7 +185,7 @@ export default function About() {
 
       {/* Team */}
       <section className="py-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1600px] mx-auto px-6 lg:px-10 2xl:px-12">
           <div className="text-center mb-16">
             <motion.h2
               className="text-3xl lg:text-4xl font-semibold tracking-tight text-white mb-4"

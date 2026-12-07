@@ -23,7 +23,7 @@ export default function TeamSection() {
 
   return (
     <section className="relative bg-black text-white py-24 lg:py-32 border-t border-white/10">
-      <div className="max-w-6xl mx-auto px-5 lg:px-8">
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-10 2xl:px-12">
         <Reveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div className="max-w-xl">
             <h2 className="text-display font-semibold text-gradient">

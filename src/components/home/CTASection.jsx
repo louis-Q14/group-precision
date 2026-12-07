@@ -29,7 +29,7 @@ export default function CTASection() {
 
   return (
     <section className="bg-black text-white py-24 lg:py-32 border-t border-white/10">
-      <div className="max-w-6xl mx-auto px-5 lg:px-8">
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-10 2xl:px-12">
         <Reveal className="relative isolate overflow-hidden rounded-3xl glass px-6 py-16 lg:px-16 lg:py-20 text-center">
           <div className="absolute inset-0 -z-10 bg-grid opacity-70" aria-hidden="true" />
           <div className="absolute -z-10 left-1/2 -translate-x-1/2 -top-24 h-[360px] w-[700px] max-w-[160%] glow" aria-hidden="true" />

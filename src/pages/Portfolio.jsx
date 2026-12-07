@@ -144,7 +144,7 @@ export default function Portfolio() {
 
       {/* Filters & Projects */}
       <section className="py-16">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1600px] mx-auto px-6 lg:px-10 2xl:px-12">
           {/* Filters */}
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-12">
             <div className="flex flex-wrap gap-2">
