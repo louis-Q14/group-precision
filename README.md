@@ -137,6 +137,23 @@ Espace d'administration du site : **https://group-precision.com/back-office** (l
   et se transmettent à la personne concernée. Ils sont à usage unique et expirent sous 24 h.
 - Les droits sont vérifiés par la base (RLS + `is_admin()`), pas seulement par l'interface.
 
+### Connexion par QR code
+
+Chaque administrateur peut créer son QR code personnel (page **Administrateurs** > *Mon QR code
+de connexion*) et se connecter ensuite avec l'onglet **QR code** de l'écran de connexion (caméra,
+ou photo du QR code). Le QR code contient l'identifiant et l'email du compte et un secret aléatoire,
+chiffrés (AES-256-GCM) avec une clé que seul le serveur connaît : un lecteur de QR code ordinaire
+n'en tire rien d'exploitable. Un seul QR code valide par administrateur ; en créer un nouveau ou le
+révoquer désactive l'ancien. Le QR code donne accès au compte : le conserver comme une clé.
+
+Mise en place (Supabase auto-hébergé) :
+
+1. Exécuter [supabase/migrations/20261207000000_qr_login.sql](supabase/migrations/20261207000000_qr_login.sql) (SQL Editor).
+2. Copier [supabase/functions/qr-login](supabase/functions/qr-login/index.ts) dans `volumes/functions/qr-login`.
+3. Ajouter au service *functions* la variable `QR_LOGIN_SECRET` : 32 caractères aléatoires minimum
+   (par exemple `openssl rand -base64 48`). La changer invalide tous les QR codes existants.
+4. Redémarrer le service *functions*.
+
 ### Mise en place côté Supabase (déjà faite en production)
 
 1. Exécuter [supabase/migrations/20261130000000_back_office.sql](supabase/migrations/20261130000000_back_office.sql).

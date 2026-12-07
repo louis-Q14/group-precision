@@ -11,3 +11,8 @@ verify_jwt = true
 
 [functions.generate-presentation-doc]
 verify_jwt = true
+
+# Connexion au back-office par QR code : appelée avec la clé publique du site (connexion)
+# ou la session admin (création / révocation). Secret requis : QR_LOGIN_SECRET.
+[functions.qr-login]
+verify_jwt = true

@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Loader2 } from 'lucide-react';
+import { KeyRound, Loader2, QrCode } from 'lucide-react';
 import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/lib/AuthContext';
 import { requireSupabase } from '@/lib/supabase';
+import QrScanner from './QrScanner';
 
 /** Écrans plein page : connexion, choix du mot de passe, accès refusé. */
 
@@ -26,7 +27,64 @@ export function AuthCard({ title, text, children }) {
 
 const primaryButton = 'inline-flex w-full items-center justify-center gap-2 h-11 rounded-full bg-white text-black font-medium hover:bg-white/85 disabled:opacity-60';
 
+// Onglets « Email » / « QR code » de l'écran de connexion
+function LoginTabs({ mode, onChange }) {
+  const tab = (value, Icon, label) => (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={mode === value}
+      onClick={() => onChange(value)}
+      className={`inline-flex flex-1 items-center justify-center gap-2 h-9 rounded-full text-sm transition-colors ${mode === value ? 'bg-white text-black font-medium' : 'text-white/60 hover:text-white'}`}
+    >
+      <Icon className="h-4 w-4" aria-hidden="true" /> {label}
+    </button>
+  );
+  return (
+    <div role="tablist" aria-label="Mode de connexion" className="mb-6 flex gap-1 rounded-full border border-white/10 p-1">
+      {tab('password', KeyRound, 'Email')}
+      {tab('qr', QrCode, 'QR code')}
+    </div>
+  );
+}
+
+function QrLogin() {
+  const { signInWithQrCode } = useAuth();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  const onCode = useCallback(async (code) => {
+    setBusy(true);
+    setError('');
+    try {
+      await signInWithQrCode(code);
+    } catch (err) {
+      console.error('Connexion par QR code échouée :', err);
+      setError(err?.name === 'FunctionError' ? err.message : 'Connexion impossible. Réessayez.');
+      setBusy(false);
+    }
+  }, [signInWithQrCode]);
+
+  return (
+    <div className="space-y-4">
+      <QrScanner onCode={onCode} busy={busy} />
+      {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
+      <p className="text-xs text-white/45">Présentez votre QR code personnel devant la caméra. Il se crée dans le back-office, page Administrateurs.</p>
+    </div>
+  );
+}
+
 export function LoginScreen() {
+  const [mode, setMode] = useState('password');
+  return (
+    <AuthCard title="Connexion" text="Espace réservé à l’équipe PRECISION.">
+      <LoginTabs mode={mode} onChange={setMode} />
+      {mode === 'qr' ? <QrLogin /> : <PasswordLogin />}
+    </AuthCard>
+  );
+}
+
+function PasswordLogin() {
   const { signIn } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -50,24 +108,22 @@ export function LoginScreen() {
   };
 
   return (
-    <AuthCard title="Connexion" text="Espace réservé à l’équipe PRECISION.">
-      <form onSubmit={submit} className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="bo-email">Email</Label>
-          <Input id="bo-email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} className="bg-white/[0.03]" />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="bo-password">Mot de passe</Label>
-          <Input id="bo-password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} className="bg-white/[0.03]" />
-        </div>
-        {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
-        <button type="submit" disabled={busy} className={primaryButton}>
-          {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-          Se connecter
-        </button>
-        <p className="text-xs text-white/45">Mot de passe oublié ? Demandez à un autre administrateur un lien de réinitialisation (page Administrateurs).</p>
-      </form>
-    </AuthCard>
+    <form onSubmit={submit} className="space-y-4">
+      <div className="space-y-2">
+        <Label htmlFor="bo-email">Email</Label>
+        <Input id="bo-email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} className="bg-white/[0.03]" />
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="bo-password">Mot de passe</Label>
+        <Input id="bo-password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} className="bg-white/[0.03]" />
+      </div>
+      {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
+      <button type="submit" disabled={busy} className={primaryButton}>
+        {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+        Se connecter
+      </button>
+      <p className="text-xs text-white/45">Mot de passe oublié ? Demandez à un autre administrateur un lien de réinitialisation (page Administrateurs).</p>
+    </form>
   );
 }
 

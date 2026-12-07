@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
+import { invokeFunction } from '@/api/functions';
 
 /**
  * Session de l'administrateur (Supabase Auth, email + mot de passe).
@@ -68,6 +69,20 @@ export function AuthProvider({ children }) {
     }
   };
 
+  /**
+   * Connexion par QR code : la fonction qr-login déchiffre et vérifie le code, puis renvoie
+   * un jeton à usage unique que Supabase échange contre une session.
+   * Pas de isLoading ici : l'écran de scan reste affiché pour pouvoir montrer une erreur.
+   */
+  const signInWithQrCode = async (code) => {
+    if (!supabase) throw new Error('Service momentanément indisponible.');
+    const { token_hash: tokenHash } = await invokeFunction('qr-login', { action: 'login', code });
+    const { data, error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: 'magiclink' });
+    if (error) throw error;
+    await refreshAdminFlag(data.session);
+    setSession(data.session);
+  };
+
   const signOut = async () => {
     if (!supabase) return;
     await supabase.auth.signOut();
@@ -85,6 +100,7 @@ export function AuthProvider({ children }) {
         isLoading,
         isConfigured: isSupabaseConfigured,
         signIn,
+        signInWithQrCode,
         signOut,
       }}
     >

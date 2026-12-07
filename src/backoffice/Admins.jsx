@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import QRCode from 'qrcode';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { format, formatDistanceToNow } from 'date-fns';
 import { fr } from 'date-fns/locale';
-import { Check, Copy, KeyRound, Loader2, Trash2, UserPlus } from 'lucide-react';
+import { Check, Copy, Download, KeyRound, Loader2, QrCode, RefreshCw, ShieldOff, Trash2, UserPlus } from 'lucide-react';
 import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -48,6 +49,120 @@ function LinkDialog({ result, onClose }) {
         </div>
       </DialogContent>
     </Dialog>
+  );
+}
+
+// QR code de connexion de l'administrateur connecté. Le serveur ne garde que l'empreinte du
+// secret : le QR code n'est donc affiché qu'au moment de sa création.
+function MyQrCode() {
+  const queryClient = useQueryClient();
+  const [issued, setIssued] = useState(null); // { code, email, image }
+  const [confirm, setConfirm] = useState(null); // 'issue' | 'revoke'
+
+  const { data: status, isLoading } = useQuery({
+    queryKey: ['bo', 'my-qr'],
+    queryFn: () => invokeFunction('qr-login', { action: 'status' }),
+  });
+  const refresh = () => queryClient.invalidateQueries({ queryKey: ['bo', 'my-qr'] });
+
+  const issue = useMutation({
+    mutationFn: async () => {
+      const data = await invokeFunction('qr-login', { action: 'issue' });
+      const image = await QRCode.toDataURL(data.code, { errorCorrectionLevel: 'M', margin: 2, width: 640, color: { dark: '#000000', light: '#ffffff' } });
+      return { ...data, image };
+    },
+    onSuccess: (data) => { setIssued(data); refresh(); toast.success('QR code créé'); },
+    onError: (error) => toast.error(error.message),
+  });
+
+  const revoke = useMutation({
+    mutationFn: () => invokeFunction('qr-login', { action: 'revoke' }),
+    onSuccess: () => { setIssued(null); refresh(); toast.success('QR code révoqué'); },
+    onError: (error) => toast.error(error.message),
+  });
+
+  // Le QR code ne reste pas affiché si l'on quitte la page
+  useEffect(() => () => setIssued(null), []);
+
+  const download = () => {
+    const a = document.createElement('a');
+    a.href = issued.image;
+    a.download = `qr-connexion-precision-${issued.email.split('@')[0]}.png`;
+    a.click();
+  };
+
+  const run = (action) => (action === 'issue' ? issue.mutate() : revoke.mutate());
+  const busy = issue.isPending || revoke.isPending;
+  const button = 'inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full text-sm disabled:opacity-60';
+
+  return (
+    <Panel className="mt-8" title="Mon QR code de connexion">
+      <div className="p-5 space-y-5">
+        <p className="text-sm text-white/55">
+          Connectez-vous en présentant ce QR code à la caméra (onglet « QR code » de l’écran de connexion).
+          Il contient votre identifiant, chiffré : seul le site peut le lire. Gardez-le comme une clé :
+          toute personne qui le possède peut ouvrir votre session.
+        </p>
+
+        {isLoading ? <Spinner /> : (
+          <p className="text-sm text-white">
+            {status?.exists
+              ? <>QR code actif, créé le {format(new Date(status.created_at), 'd MMM yyyy à HH:mm', { locale: fr })}
+                  {' · '}{status.last_used_at ? `dernière utilisation ${formatDistanceToNow(new Date(status.last_used_at), { addSuffix: true, locale: fr })}` : 'jamais utilisé'}</>
+              : 'Aucun QR code actif.'}
+          </p>
+        )}
+
+        {issued && (
+          <div className="flex flex-col items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:flex-row sm:items-start">
+            <img src={issued.image} alt="QR code de connexion" className="h-56 w-56 rounded-xl bg-white" />
+            <div className="space-y-3 text-sm">
+              <p className="text-white">QR code de {issued.email}</p>
+              <p className="text-white/55">Téléchargez-le maintenant : pour des raisons de sécurité, il ne pourra plus être réaffiché. Si vous le perdez, créez-en un nouveau.</p>
+              <button type="button" onClick={download} className={`${button} bg-white text-black font-medium hover:bg-white/85`}>
+                <Download className="h-4 w-4" aria-hidden="true" /> Télécharger (PNG)
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            disabled={busy || isLoading}
+            onClick={() => (status?.exists ? setConfirm('issue') : issue.mutate())}
+            className={`${button} bg-white text-black font-medium hover:bg-white/85`}
+          >
+            {issue.isPending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : status?.exists ? <RefreshCw className="h-4 w-4" aria-hidden="true" /> : <QrCode className="h-4 w-4" aria-hidden="true" />}
+            {status?.exists ? 'Créer un nouveau QR code' : 'Créer mon QR code'}
+          </button>
+          {status?.exists && (
+            <button type="button" disabled={busy} onClick={() => setConfirm('revoke')} className={`${button} border border-white/15 text-red-400 hover:bg-red-500/10`}>
+              <ShieldOff className="h-4 w-4" aria-hidden="true" /> Révoquer
+            </button>
+          )}
+        </div>
+      </div>
+
+      <AlertDialog open={Boolean(confirm)} onOpenChange={(open) => { if (!open) setConfirm(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{confirm === 'revoke' ? 'Révoquer votre QR code ?' : 'Remplacer votre QR code ?'}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {confirm === 'revoke'
+                ? 'Le QR code actuel ne permettra plus de se connecter. Vous pourrez en créer un autre.'
+                : 'Le QR code actuel cessera de fonctionner immédiatement et sera remplacé par un nouveau.'}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Annuler</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { run(confirm); setConfirm(null); }} className="bg-red-600 text-white hover:bg-red-700">
+              {confirm === 'revoke' ? 'Révoquer' : 'Remplacer'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </Panel>
   );
 }
 
@@ -97,6 +212,8 @@ export default function Admins() {
   return (
     <div>
       <PageHeader title="Administrateurs" description="Personnes autorisées à modifier le site. Chaque administrateur a accès à tout le back-office." />
+
+      <MyQrCode />
 
       <Panel className="mt-8" title="Inviter un administrateur">
         <form
