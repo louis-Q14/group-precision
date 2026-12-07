@@ -103,8 +103,22 @@ function MailLink() {
   return <a href={`mailto:${EMAIL}`} className="text-white underline underline-offset-4 hover:text-white/80">{EMAIL}</a>;
 }
 
-function Todo({ label = 'À compléter' }) {
-  return <span className="rounded-md border border-dashed border-white/25 px-2 py-0.5 text-sm text-white/50">{label}</span>;
+const HOST = {
+  name: 'HOSTINGER',
+  address: '6 Avenue Pasteur, 2310 Luxembourg',
+  site: 'https://www.hostinger.com',
+  email: 'support@hostinger.com',
+};
+
+function HostContact() {
+  const link = 'text-white underline underline-offset-4 hover:text-white/80';
+  return (
+    <>
+      <a href={HOST.site} target="_blank" rel="noopener noreferrer" className={link}>www.hostinger.com</a>
+      {' · '}
+      <a href={`mailto:${HOST.email}`} className={link}>{HOST.email}</a>
+    </>
+  );
 }
 
 function IdentificationTable({ rows }) {
@@ -277,9 +291,9 @@ function BodyFR() {
           </p>
           <List
             items={[
-              <><Term>Dénomination :</Term> <Todo /></>,
-              <><Term>Adresse :</Term> <Todo /></>,
-              <><Term>Contact :</Term> <Todo /></>,
+              <><Term>Dénomination :</Term> {HOST.name}</>,
+              <><Term>Adresse :</Term> {HOST.address}</>,
+              <><Term>Contact :</Term> <HostContact /></>,
             ]}
           />
           <Sub>Engagements de l'hébergeur</Sub>
@@ -613,9 +627,9 @@ function BodyEN() {
         </p>
         <List
           items={[
-            <><Term>Name:</Term> <Todo label="To be completed" /></>,
-            <><Term>Address:</Term> <Todo label="To be completed" /></>,
-            <><Term>Contact:</Term> <Todo label="To be completed" /></>,
+            <><Term>Name:</Term> {HOST.name}</>,
+            <><Term>Address:</Term> {HOST.address}</>,
+            <><Term>Contact:</Term> <HostContact /></>,
           ]}
         />
         <Sub>Hosting provider’s commitments</Sub>
