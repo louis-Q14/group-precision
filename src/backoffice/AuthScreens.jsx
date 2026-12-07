@@ -221,7 +221,12 @@ export function passwordProblem(password, email = '') {
   const lower = password.toLowerCase();
   const name = email.split('@')[0].toLowerCase();
   if (name.length >= 4 && lower.includes(name)) return 'Le mot de passe ne doit pas contenir votre adresse email.';
-  if (COMMON.some((word) => lower.includes(word)) || /^(.)\1+$/.test(password)) return 'Mot de passe trop courant : choisissez-en un autre.';
+  // Refusé seulement s'il reste moins de 8 caractères une fois les mots courants retirés :
+  // une longue phrase de passe qui contient « precision » reste acceptée.
+  const rest = COMMON.reduce((text, word) => text.split(word).join(''), lower);
+  if (rest.length < 8 || /^(.)\1+$/.test(password)) {
+    return 'Mot de passe trop prévisible (mots comme « precision », « admin », « azerty »…) : ajoutez d’autres mots ou caractères.';
+  }
   return '';
 }
 
