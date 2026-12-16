@@ -9,9 +9,6 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useLanguage } from '@/components/LanguageContext';
 import Presentation from './Presentation';
-import usePublicEntity from '@/hooks/usePublicEntity';
-import { loc } from '@/lib/localize';
-import { getFallbackTeam } from '@/components/brand/team';
 
 const getValues = (language) => [
   {
@@ -53,14 +50,6 @@ const getTimeline = (language) => [
 
 export default function About() {
   const { language } = useLanguage();
-  const { items: teamRows, fromDatabase } = usePublicEntity('TeamMember', {
-    sortByOrder: true,
-    fallback: getFallbackTeam(language),
-  });
-  // Les fiches Admin utilisent photo_url ; le contenu de repli utilise image
-  const team = fromDatabase
-    ? teamRows.map((m) => ({ id: m.id, name: m.name, position: loc(m, 'position', language), image: m.photo_url, linkedin: m.linkedin }))
-    : teamRows;
   const values = getValues(language);
   const timeline = getTimeline(language);
   
@@ -179,56 +168,6 @@ export default function About() {
                 </motion.div>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Team */}
-      <section className="py-24">
-        <div className="max-w-[1600px] mx-auto px-6 lg:px-10 2xl:px-12">
-          <div className="text-center mb-16">
-            <motion.h2
-              className="text-3xl lg:text-4xl font-semibold tracking-tight text-white mb-4"
-            >
-              {language === 'FR' ? 'Notre équipe' : 'Our team'}
-            </motion.h2>
-            <p className="text-lg text-white/60 max-w-2xl mx-auto">
-              {language === 'FR' 
-                ? 'Des experts passionnés qui donnent vie à vos projets.'
-                : 'Passionate experts who bring your projects to life.'}
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-3xl mx-auto">
-            {team.map((member, index) => (
-              <motion.div
-                key={member.id ?? member.name}
-                className="cursor-pointer max-w-[250px] mx-auto"
-              >
-                <motion.div 
-                  className="relative overflow-hidden rounded-2xl mb-4  group"
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                >
-                  {member.image ? (
-                    <img
-                      src={member.image}
-                      alt={member.name}
-                      className="w-full h-[306px] object-cover object-center transition-all duration-700 group-hover:scale-110 group-hover:brightness-110"
-                    />
-                  ) : (
-                    // Membre sans photo : initiales sur fond doré
-                    <div className="w-full h-[306px] flex items-center justify-center bg-white/10 border border-white/15 text-white text-5xl font-semibold tracking-tight">
-                      {member.name?.split(' ').map((part) => part[0]).slice(0, 2).join('')}
-                    </div>
-                  )}
-                  <motion.div 
-                    className="absolute inset-0 bg-gradient-to-t from-gold-400/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  />
-                </motion.div>
-                <h3 className="text-xl font-semibold text-white">{member.name}</h3>
-                <p className="text-white/60">{member.position}</p>
-              </motion.div>
-            ))}
           </div>
         </div>
       </section>
