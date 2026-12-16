@@ -45,10 +45,10 @@ const getValues = (language) => [
 ];
 
 const getTimeline = (language) => [
-  { year: '2024', title: language === 'FR' ? 'Fondation' : 'Foundation', description: language === 'FR' ? 'Création de PRECISION par Louis-Quatorze Kazadi' : 'PRECISION founded by Louis-Quatorze Kazadi' },
-  { year: '2024', title: language === 'FR' ? 'Premiers clients' : 'First clients', description: language === 'FR' ? 'Signature de nos premiers contrats en RD Congo' : 'Our first contracts signed in the DR Congo' },
-  { year: '2025', title: language === 'FR' ? 'Croissance' : 'Growth', description: language === 'FR' ? 'Expansion de l\'équipe et diversification des services' : 'Team expansion and service diversification' },
-  { year: '2025', title: language === 'FR' ? 'Aujourd\'hui' : 'Today', description: language === 'FR' ? '20+ experts, présence en RD Congo, projets internationaux' : '20+ experts, a presence in the DR Congo and international projects' },
+  { year: '21.09.2026', title: language === 'FR' ? 'Fondation officielle' : 'Official founding', description: language === 'FR' ? 'Immatriculation de PRECISION GROUP SARLU à Kinshasa, fondée par Louis-Quatorze Kazadi' : 'PRECISION GROUP SARLU registered in Kinshasa, founded by Louis-Quatorze Kazadi' },
+  { year: language === 'FR' ? 'Automne 2026' : 'Autumn 2026', title: language === 'FR' ? 'Premiers clients' : 'First clients', description: language === 'FR' ? 'Signature de nos premiers contrats en RD Congo' : 'Our first contracts signed in the DR Congo' },
+  { year: language === 'FR' ? 'Fin 2026' : 'Late 2026', title: language === 'FR' ? 'Croissance' : 'Growth', description: language === 'FR' ? 'Expansion de l’équipe et diversification des services' : 'Team expansion and service diversification' },
+  { year: language === 'FR' ? 'Aujourd’hui' : 'Today', title: language === 'FR' ? 'Un groupe' : 'A group', description: language === 'FR' ? '20+ experts, présence en RD Congo, projets internationaux' : '20+ experts, a presence in the DR Congo and international projects' },
 ];
 
 export default function About() {
@@ -164,7 +164,7 @@ export default function About() {
             <div className="space-y-12">
               {timeline.map((item, index) => (
                 <motion.div
-                  key={item.year}
+                  key={item.title}
                   className={`flex flex-col lg:flex-row items-center gap-8 ${
                     index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'
                   }`}
