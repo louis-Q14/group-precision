@@ -29,7 +29,7 @@ export const FALLBACK_PROJECTS = [
     ],
     images: ['https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&h=900&fit=crop'],
     technologies: ['Web', 'Mobile', 'Cloud'],
-    website_url: 'https://www.harchive.net',
+    website_url: 'https://harchive.net',
     is_featured: true,
     is_published: true,
     display_order: 1,
